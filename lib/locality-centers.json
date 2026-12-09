@@ -1,0 +1,92 @@
+{
+  "Hyderabad:Uppal": {
+    "latitude": 17.4025091,
+    "longitude": 78.5612562,
+    "source": "https://www.openstreetmap.org/"
+  },
+  "Hyderabad:Knowledge City": {
+    "latitude": 17.4337929,
+    "longitude": 78.3814049,
+    "source": "https://www.openstreetmap.org/way/551147907"
+  },
+  "Hyderabad:Kondapur": {
+    "latitude": 17.4587912,
+    "longitude": 78.3730556,
+    "source": "https://www.openstreetmap.org/node/2237665097"
+  },
+  "Hyderabad:Financial District": {
+    "latitude": 17.4042541,
+    "longitude": 78.3305213,
+    "source": "https://www.openstreetmap.org/node/11003063032"
+  },
+  "Hyderabad:HITEC City": {
+    "latitude": 17.4490055,
+    "longitude": 78.3831376,
+    "source": "https://www.openstreetmap.org/node/6444553239"
+  },
+  "Hyderabad:Kokapet": {
+    "latitude": 17.4042541,
+    "longitude": 78.3305213,
+    "source": "https://www.openstreetmap.org/node/11003063032"
+  },
+  "Hyderabad:Gachibowli": {
+    "latitude": 17.4436222,
+    "longitude": 78.3519638,
+    "source": "https://www.openstreetmap.org/node/701232038"
+  },
+  "Hyderabad:Nanakramguda": {
+    "latitude": 17.4217796,
+    "longitude": 78.3379784,
+    "source": "https://www.openstreetmap.org/node/13369264755"
+  },
+  "Hyderabad:Punjagutta": {
+    "latitude": 17.4286964,
+    "longitude": 78.4519072,
+    "source": "https://www.openstreetmap.org/node/11993437412"
+  },
+  "Hyderabad:Jubilee Hills": {
+    "latitude": 17.4308362,
+    "longitude": 78.4102882,
+    "source": "https://www.openstreetmap.org/node/2926946740"
+  },
+  "Hyderabad:Kothaguda": {
+    "latitude": 17.458705,
+    "longitude": 78.3638803,
+    "source": "https://www.openstreetmap.org/node/2926299111"
+  },
+  "Visakhapatnam:Dondaparthy": {
+    "latitude": 17.7259993,
+    "longitude": 83.2994955,
+    "source": "https://www.openstreetmap.org/way/439659357"
+  },
+  "Hyderabad:Begumpet": {
+    "latitude": 17.446195,
+    "longitude": 78.463016,
+    "source": "https://www.openstreetmap.org/node/1986350814"
+  },
+  "Hyderabad:Banjara Hills": {
+    "latitude": 17.4177464,
+    "longitude": 78.4399014,
+    "source": "https://www.openstreetmap.org/node/1986351715"
+  },
+  "Hyderabad:Ameerpet": {
+    "latitude": 17.4375012,
+    "longitude": 78.4482505,
+    "source": "https://www.openstreetmap.org/node/2461447803"
+  },
+  "Visakhapatnam:Maddilapalem": {
+    "latitude": 17.7352245,
+    "longitude": 83.3209373,
+    "source": "https://www.openstreetmap.org/node/3110447511"
+  },
+  "Visakhapatnam:Ram Nagar": {
+    "latitude": 17.7189376,
+    "longitude": 83.3092799,
+    "source": "https://www.openstreetmap.org/node/3110447478"
+  },
+  "Visakhapatnam:AMTZ": {
+    "latitude": 17.6282735,
+    "longitude": 83.158351,
+    "source": "https://www.openstreetmap.org/way/796425325"
+  }
+}

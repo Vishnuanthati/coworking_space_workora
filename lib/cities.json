@@ -1,0 +1,7 @@
+{
+  "Hyderabad": ["Hyderabad", "Secunderabad"],
+  "Bengaluru": ["Bengaluru", "Bangalore"],
+  "Mumbai": ["Mumbai", "Bombay"],
+  "Delhi/NCR": ["Delhi/NCR", "Delhi NCR", "New Delhi", "Delhi", "NCR", "Noida", "Gurgaon", "Gurugram", "Ghaziabad", "Faridabad"],
+  "Visakhapatnam": ["Visakhapatnam", "Vizag", "Vishakhapatnam"]
+}
