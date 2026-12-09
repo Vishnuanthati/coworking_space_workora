@@ -40,6 +40,9 @@ export function rankByDistance(spaces: Workspace[], point?: Coordinates | null):
 }
 
 export function mapEmbedUrl(city: string, workspace?: Workspace | null): string {
-  const query = workspace ? `${workspace.name} ${workspace.address}` : `coworking spaces in ${city}`
-  return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=13&output=embed`
+  const exactCenter = workspace ? workspaceCoordinates(workspace) : null
+  const areaCenter = workspace?.locality ? localityCenters[`${city}:${workspace.locality}` as keyof typeof localityCenters] : null
+  const center = exactCenter || areaCenter || cityCenters[city] || cityCenters.Hyderabad
+  const zoom = exactCenter ? 15 : areaCenter ? 14 : 12
+  return `https://maps.google.com/maps?ll=${center.latitude},${center.longitude}&z=${zoom}&output=embed`
 }

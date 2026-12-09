@@ -15,13 +15,14 @@ interface WorkspaceCardProps {
   score?: number
   reasons?: string[]
   onBookClick?: (ws: Workspace) => void
+  onShowOnMap?: (ws: Workspace) => void
   onCompareToggle?: (ws: Workspace, isChecked: boolean) => void
   isCompared?: boolean
   initialFavorite?: boolean
   onFavoriteChange?: (id: string, saved: boolean) => void
 }
 
-export default function WorkspaceCard({ workspace, score, reasons, onBookClick, onCompareToggle, isCompared = false, initialFavorite, onFavoriteChange }: WorkspaceCardProps) {
+export default function WorkspaceCard({ workspace, score, reasons, onBookClick, onShowOnMap, onCompareToggle, isCompared = false, initialFavorite, onFavoriteChange }: WorkspaceCardProps) {
   const [isFav, setIsFav] = useState(initialFavorite ?? false)
   const [favLoading, setFavLoading] = useState(false)
   const [feedback, setFeedback] = useState("")
@@ -67,7 +68,7 @@ export default function WorkspaceCard({ workspace, score, reasons, onBookClick, 
       <div className="flex flex-wrap gap-x-4 gap-y-2 text-[14px] text-muted-foreground"><span className="flex items-center gap-1.5"><Wifi size={14} />{workspaceNumber(workspace, "wifiSpeed", " Mbps")}</span><span className="flex items-center gap-1.5"><VolumeX size={14} />{workspaceNumber(workspace, "noiseLevel")} noise</span>{workspace.cafeteria && <span className="flex items-center gap-1.5"><Coffee size={14} />Cafeteria</span>}{workspace.meetingRooms && <span className="flex items-center gap-1.5"><Video size={14} />Meeting rooms</span>}</div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-[14px]">{workspace.rating > 0 && <span className="flex items-center gap-1"><Star size={12} className="text-[#6452B3]" />{workspace.rating} rating</span>}<span className="text-muted-foreground">{hasWorkspaceValue(workspace, "availableSeats") ? `${workspace.availableSeats} desks available` : "Availability on inquiry"}</span></div>
       {reasons && reasons.length > 0 && <details className="rounded bg-accent/60 px-3 text-sm"><summary className="flex min-h-11 items-center gap-2 font-medium"><Sparkles size={13} />Why this matches you</summary><ul className="space-y-2 pb-3 text-muted-foreground">{reasons.map(reason => <li key={reason}>{reason}</li>)}</ul></details>}
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"><div><span className="text-lg font-semibold">{workspacePrice(workspace)}</span>{hasWorkspaceValue(workspace, "pricePerHour") && <span className="text-sm text-muted-foreground"> / hr</span>}</div><div className="flex gap-2">{onCompareToggle && <Button size="icon" variant={isCompared ? "secondary" : "outline"} onClick={() => onCompareToggle(workspace, !isCompared)} aria-pressed={isCompared} aria-label={`${isCompared ? "Remove" : "Add"} ${workspace.name} ${isCompared ? "from" : "to"} comparison`}><ArrowLeftRight size={16} /></Button>}{onBookClick ? <Button size="sm" onClick={() => onBookClick(workspace)}><Calendar size={14} className="mr-2" />Book visit</Button> : <Link className="text-link" href={`/workspace/${workspace.id}`}>View details <ArrowUpRight size={14} /></Link>}</div></div>
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"><div><span className="text-lg font-semibold">{workspacePrice(workspace)}</span>{hasWorkspaceValue(workspace, "pricePerHour") && <span className="text-sm text-muted-foreground"> / hr</span>}</div><div className="flex flex-wrap gap-2">{onCompareToggle && <Button size="icon" variant={isCompared ? "secondary" : "outline"} onClick={() => onCompareToggle(workspace, !isCompared)} aria-pressed={isCompared} aria-label={`${isCompared ? "Remove" : "Add"} ${workspace.name} ${isCompared ? "from" : "to"} comparison`}><ArrowLeftRight size={16} /></Button>}{onShowOnMap && <Button size="sm" variant="outline" onClick={() => onShowOnMap(workspace)}><MapPin size={14} className="mr-2" />Show on map</Button>}{onBookClick ? <Button size="sm" onClick={() => onBookClick(workspace)}><Calendar size={14} className="mr-2" />Book visit</Button> : <Link className="text-link" href={`/workspace/${workspace.id}`}>View details <ArrowUpRight size={14} /></Link>}</div></div>
       <div aria-live="polite" className={`text-sm ${favoriteError ? "text-destructive" : "text-primary"}`}>{feedback}{favoriteError && <Link href="/login" className="ml-1 underline">Sign in</Link>}</div>
     </div>
   </article>
